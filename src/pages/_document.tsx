@@ -1,8 +1,15 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import { DocumentContext, DocumentInitialProps } from "next/document";
 
-export default function Document() {
+interface MyDocumentProps extends DocumentInitialProps {
+  locale?: string;
+}
+
+export default function Document({ locale }: MyDocumentProps) {
+  const dir = locale === "ar" ? "rtl" : "ltr";
+
   return (
-    <Html lang="en">
+    <Html lang={locale || "en"} dir={dir}>
       <Head />
       <body className="antialiased">
         <Main />
@@ -11,3 +18,14 @@ export default function Document() {
     </Html>
   );
 }
+
+Document.getInitialProps = async (
+  ctx: DocumentContext
+): Promise<MyDocumentProps> => {
+  const initialProps = await ctx.defaultGetInitialProps(ctx);
+  const locale = ctx.locale || "en";
+  return {
+    ...initialProps,
+    locale,
+  };
+};

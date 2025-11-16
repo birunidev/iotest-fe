@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { navigationItems } from "./constants";
 import ServicesMegaMenu from "./ServicesMegaMenu";
 
@@ -15,6 +16,7 @@ export default function NavigationLinks({
   onLinkClick,
 }: NavigationLinksProps) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const t = useTranslations();
 
   if (variant === "mobile") {
     return (
@@ -27,7 +29,7 @@ export default function NavigationLinks({
                   onClick={() => setIsServicesOpen(!isServicesOpen)}
                   className="flex items-center justify-between w-full hover:opacity-80 transition-opacity"
                 >
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey)}</span>
                   <ChevronDown
                     size={16}
                     className={`transform transition-transform ${
@@ -54,7 +56,7 @@ export default function NavigationLinks({
               className="hover:opacity-80 transition-opacity"
               onClick={onLinkClick}
             >
-              {item.label}
+              {t(item.labelKey)}
             </a>
           );
         })}
@@ -63,7 +65,7 @@ export default function NavigationLinks({
   }
 
   return (
-    <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-8">
+    <div className="flex items-center gap-8">
       {navigationItems.map((item, index) => {
         if (item.hasDropdown) {
           return (
@@ -72,7 +74,7 @@ export default function NavigationLinks({
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 className="hover:opacity-80 transition-opacity cursor-pointer flex items-center gap-1"
               >
-                {item.label}
+                {t(item.labelKey)}
                 <ChevronDown
                   size={16}
                   className={`transform transition-transform ${
@@ -95,7 +97,7 @@ export default function NavigationLinks({
             href={item.href}
             className="hover:opacity-80 transition-opacity"
           >
-            {item.label}
+            {t(item.labelKey)}
           </a>
         );
       })}

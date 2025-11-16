@@ -14,7 +14,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
     <div className="mt-4 pb-4 border-t border-white/20 pt-4">
       <NavigationLinks variant="mobile" onLinkClick={onClose} />
-      <BookAppointmentButton className="mt-2 text-left" onClick={onClose} />
+      <BookAppointmentButton className="mt-2 text-start" onClick={onClose} />
     </div>
   );
 }

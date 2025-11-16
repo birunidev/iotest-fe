@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -8,15 +10,25 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import { slides } from "./constants";
+import { getSlides } from "./constants";
 import BannerSlide from "./BannerSlide";
 import BannerNavigation from "./BannerNavigation";
 
 export default function HomeBanner() {
+  const t = useTranslations();
+  const locale = useLocale();
+  const router = useRouter();
   const [controlledSwiper, setControlledSwiper] = useState<SwiperType | null>(
     null
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const bannerSlides = getSlides((key: string) => t(key));
+  
+  // Reset swiper when locale changes
+  useEffect(() => {
+    setControlledSwiper(null);
+    setActiveIndex(0);
+  }, [router.locale, locale]);
 
   const handleSwiper = (swiper: SwiperType) => {
     setControlledSwiper(swiper);
@@ -32,6 +44,7 @@ export default function HomeBanner() {
   return (
     <div className="relative w-full h-[650px] md:h-[700px] lg:h-[800px]">
       <Swiper
+        key={`banner-swiper-${locale || router.locale}`}
         modules={[Navigation, Pagination, Autoplay]}
         onSwiper={handleSwiper}
         onSlideChange={handleSlideChange}
@@ -46,16 +59,16 @@ export default function HomeBanner() {
         }}
         className="h-full relative z-10"
       >
-        {slides.map((slide) => (
+        {bannerSlides.map((slide) => (
           <SwiperSlide key={slide.id}>
             <BannerSlide slide={slide} />
           </SwiperSlide>
         ))}
       </Swiper>
-      <div className="absolute left-12 md:top-1/2 md:translate-y-[-50%] z-30 flex flex-col gap-24 justify-center">
+      <div className="absolute start-12 md:top-1/2 md:translate-y-[-50%] z-30 flex flex-col gap-24 justify-center">
         <BannerNavigation onClick={() => controlledSwiper?.slidePrev()} />
         <div className="flex flex-col gap-2 justify-center hidden md:flex">
-          {slides.map((_, index) => (
+          {bannerSlides.map((_, index) => (
             <div
               key={index}
               className={`w-3 h-3 rounded-full self-center ${

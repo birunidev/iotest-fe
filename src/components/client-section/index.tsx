@@ -1,25 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import {
-  testimonials,
-  CLIENT_SECTION_TITLE,
-  CLIENT_SECTION_DESCRIPTION,
-} from "./constants";
+import { getTestimonials } from "./constants";
 import ClientHeader from "./ClientHeader";
 import ClientTestimonialCard from "./ClientTestimonialCard";
 import ClientNavigation from "./ClientNavigation";
 
 export const ClientSection = () => {
+  const t = useTranslations();
+  const locale = useLocale();
+  const router = useRouter();
   const [controlledSwiper, setControlledSwiper] = useState<SwiperType | null>(
     null
   );
+  const clientTestimonials = getTestimonials((key: string) => t(key));
+  
+  // Reset swiper when locale changes
+  useEffect(() => {
+    setControlledSwiper(null);
+  }, [router.locale, locale]);
 
   const handleSwiper = (swiper: SwiperType) => {
     setControlledSwiper(swiper);
@@ -34,20 +41,21 @@ export const ClientSection = () => {
         <div className="container mx-auto max-w-7xl">
           {/* Header */}
           <ClientHeader
-            title={CLIENT_SECTION_TITLE}
-            description={CLIENT_SECTION_DESCRIPTION}
+            title={t("clients.title")}
+            description={t("clients.description")}
           />
 
           {/* Testimonials Carousel */}
           <div className="relative">
             <Swiper
+              key={`client-swiper-${locale || router.locale}`}
               modules={[Navigation]}
               onSwiper={handleSwiper}
               spaceBetween={30}
               slidesPerView={1}
               className="pb-4"
             >
-              {testimonials.map((testimonial) => (
+              {clientTestimonials.map((testimonial) => (
                 <SwiperSlide key={testimonial.id}>
                   <ClientTestimonialCard testimonial={testimonial} />
                 </SwiperSlide>

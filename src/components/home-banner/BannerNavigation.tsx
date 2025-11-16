@@ -9,7 +9,7 @@ export default function BannerNavigation({ onClick }: BannerNavigationProps) {
     <button
       onClick={onClick}
       aria-label="Previous slide"
-      className="text-white"
+      className="text-white rtl:rotate-180"
     >
       <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
     </button>

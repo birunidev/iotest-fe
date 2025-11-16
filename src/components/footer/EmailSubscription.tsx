@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function EmailSubscription() {
+  const t = useTranslations();
   const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -21,7 +23,7 @@ export default function EmailSubscription() {
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
+        placeholder={t("common.email")}
         required
         className="flex-1 px-4 py-2 bg-white text-[#4B2615] placeholder-gray-400 border-none outline-none min-w-[250px]"
       />
@@ -29,7 +31,7 @@ export default function EmailSubscription() {
         type="submit"
         className="px-6 py-2 bg-[#4B2615] text-white hover:bg-[#5a2f1c] transition-colors whitespace-nowrap rounded-lg"
       >
-        Subscribe
+        {t("common.subscribe")}
       </button>
     </form>
   );

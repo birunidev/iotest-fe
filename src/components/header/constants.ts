@@ -1,28 +1,25 @@
+// These are now handled via translations
+// Keep this for backward compatibility if needed
 export const services = [
-  "Legal Consultation Services",
-  "Foreign Investment Services",
-  "Contracts",
-  "... and Defense in All Cases",
-  "Banks and Financial Institutions",
-  "Corporate Governance Services",
-  "Services for Companies and Institutions",
-  "Arbitration",
-  "Intellectual Property",
-  "Establishing National and Foreign Companies",
-  "Commercial Agencies",
-  "Supporting Vision 2030",
-];
-
-export const languages = [
-  { code: "en", name: "English" },
-  { code: "ar", name: "العربية" },
+  "legalConsultation",
+  "foreignInvestment",
+  "contracts",
+  "defenseAllCases",
+  "banksFinancial",
+  "corporateGovernance",
+  "companiesInstitutions",
+  "arbitration",
+  "intellectualProperty",
+  "establishingCompanies",
+  "commercialAgencies",
+  "vision2030",
 ];
 
 export const navigationItems = [
-  { label: "Home", href: "#" },
-  { label: "About us", href: "#" },
-  { label: "Services", href: "#", hasDropdown: true },
-  { label: "Blog", href: "#" },
-  { label: "Our Team", href: "#" },
-  { label: "Contacts us", href: "#" },
+  { labelKey: "navigation.home", href: "#" },
+  { labelKey: "navigation.aboutUs", href: "#" },
+  { labelKey: "navigation.services", href: "#", hasDropdown: true },
+  { labelKey: "navigation.blog", href: "#" },
+  { labelKey: "navigation.ourTeam", href: "#" },
+  { labelKey: "navigation.contactUs", href: "#" },
 ];

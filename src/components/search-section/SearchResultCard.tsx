@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { SearchResult } from "./types";
 
 interface SearchResultCardProps {
@@ -9,6 +12,7 @@ export default function SearchResultCard({
   result,
   showDivider = false,
 }: SearchResultCardProps) {
+  const t = useTranslations();
   return (
     <div>
       <div className="py-6">
@@ -20,7 +24,7 @@ export default function SearchResultCard({
           href="#"
           className="text-gray-800 underline hover:text-gray-600 transition-colors"
         >
-          Read more
+          {t("common.readMore")}
         </a>
       </div>
       {showDivider && <hr className="border-gray-200" />}

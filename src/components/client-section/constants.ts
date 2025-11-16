@@ -1,5 +1,32 @@
 import { Testimonial } from "./types";
 
+export function getTestimonials(t: (key: string) => string): Testimonial[] {
+  return [
+    {
+      id: 1,
+      name: "Mohammed Saif",
+      title: t("clients.ceo"),
+      quote: t("testimonials.quote"),
+      image: "/home-banner/home-banner-image.jpg",
+    },
+    {
+      id: 2,
+      name: "Mohammed Saif",
+      title: t("clients.ceo"),
+      quote: t("testimonials.quote"),
+      image: "/home-banner/home-banner-image.jpg",
+    },
+    {
+      id: 3,
+      name: "Mohammed Saif",
+      title: t("clients.ceo"),
+      quote: t("testimonials.quote"),
+      image: "/home-banner/home-banner-image.jpg",
+    },
+  ];
+}
+
+// Default for backward compatibility
 export const testimonials: Testimonial[] = [
   {
     id: 1,
@@ -26,7 +53,3 @@ export const testimonials: Testimonial[] = [
     image: "/home-banner/home-banner-image.jpg",
   },
 ];
-
-export const CLIENT_SECTION_TITLE = "What our clients are saying";
-export const CLIENT_SECTION_DESCRIPTION =
-  "Our clients range from individual investors, to local, international as well as fortune 500 companies. Our clients range from individual investors, to local, international as well as fortune 500 companies.";

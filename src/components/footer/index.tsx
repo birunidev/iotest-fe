@@ -1,12 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import EmailSubscription from "./EmailSubscription";
 import SocialIcons from "./SocialIcons";
 import FooterNavigation from "./FooterNavigation";
 import Copyright from "./Copyright";
-import { CONTACTS_LABEL } from "./constants";
 
 export default function Footer() {
+  const t = useTranslations();
   return (
     <footer
       className="py-8 md:py-12 px-4 md:px-8 lg:px-12"
@@ -21,7 +22,7 @@ export default function Footer() {
           {/* Contacts and Social Icons */}
           <div className="flex items-center gap-6">
             <h3 className="text-white text-lg md:text-xl font-medium">
-              {CONTACTS_LABEL}
+              {t("common.contacts")}
             </h3>
             <SocialIcons
               twitter="https://twitter.com"

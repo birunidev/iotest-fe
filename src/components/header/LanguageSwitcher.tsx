@@ -2,7 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Globe, ChevronDown } from "lucide-react";
-import { languages } from "./constants";
+import { useRouter } from "next/router";
+
+const languages = [
+  { code: "en", name: "English" },
+  { code: "ar", name: "العربية" },
+];
 
 interface LanguageSwitcherProps {
   selectedLanguage: string;
@@ -17,10 +22,19 @@ export default function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const currentLanguage = languages.find(
     (lang) => lang.code === selectedLanguage
   );
+
+  const handleLanguageChange = (code: string) => {
+    onLanguageChange(code);
+    setIsOpen(false);
+
+    // Change locale using Next.js router
+    router.push(router.asPath, router.asPath, { locale: code });
+  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -76,16 +90,13 @@ export default function LanguageSwitcher({
         {variant === "desktop" && <ChevronDown size={16} />}
       </button>
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 bg-[#4B2615] border border-white/20 rounded-lg shadow-xl z-50 min-w-[120px] overflow-hidden">
+        <div className="absolute top-full end-0 mt-2 bg-[#4B2615] border border-white/20 rounded-lg shadow-xl z-50 min-w-[120px] overflow-hidden">
           {languages.map((language) => (
             <button
               key={language.code}
               type="button"
-              onClick={() => {
-                onLanguageChange(language.code);
-                setIsOpen(false);
-              }}
-              className={`w-full text-left px-4 py-2 hover:bg-white/10 transition-colors ${
+              onClick={() => handleLanguageChange(language.code)}
+              className={`w-full text-start px-4 py-2 hover:bg-white/10 transition-colors ${
                 selectedLanguage === language.code ? "bg-white/5" : ""
               }`}
             >

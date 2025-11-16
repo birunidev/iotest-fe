@@ -1,25 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import {
-  teamMembers,
-  TEAM_SECTION_TITLE,
-  TEAM_SECTION_DESCRIPTION,
-} from "./constants";
+import { getTeamMembers } from "./constants";
 import TeamHeader from "./TeamHeader";
 import TeamMemberCard from "./TeamMemberCard";
 import TeamNavigation from "./TeamNavigation";
 
 export const TeamSection = () => {
+  const t = useTranslations();
+  const locale = useLocale();
+  const router = useRouter();
   const [controlledSwiper, setControlledSwiper] = useState<SwiperType | null>(
     null
   );
+  const members = getTeamMembers((key: string) => t(key));
+  
+  // Reset swiper when locale changes
+  useEffect(() => {
+    setControlledSwiper(null);
+  }, [router.locale, locale]);
 
   const handleSwiper = (swiper: SwiperType) => {
     setControlledSwiper(swiper);
@@ -30,13 +37,14 @@ export const TeamSection = () => {
       <div className="container mx-auto max-w-7xl">
         {/* Header */}
         <TeamHeader
-          title={TEAM_SECTION_TITLE}
-          description={TEAM_SECTION_DESCRIPTION}
+          title={t("team.title")}
+          description={t("team.description")}
         />
 
         {/* Team Members Carousel */}
         <div className="relative px-8 lg:px-12">
           <Swiper
+            key={`team-swiper-${locale || router.locale}`}
             modules={[Navigation]}
             onSwiper={handleSwiper}
             spaceBetween={30}
@@ -53,7 +61,7 @@ export const TeamSection = () => {
             }}
             className="pb-4"
           >
-            {teamMembers.map((member) => (
+            {members.map((member) => (
               <SwiperSlide key={member.id}>
                 <TeamMemberCard member={member} />
               </SwiperSlide>

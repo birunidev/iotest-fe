@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { slides } from "@/components/home-banner/constants";
 import { FilterType } from "./types";
 import { mockSearchResults } from "./constants";
@@ -12,6 +13,7 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 
 export const SearchSection = () => {
+  const t = useTranslations();
   const [filter, setFilter] = useState<FilterType>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -51,9 +53,12 @@ export const SearchSection = () => {
       {/* Search Form Section */}
       <div className="bg-white py-8 md:py-12 px-4 md:px-8 lg:px-12">
         <div className="container mx-auto max-w-7xl">
-          <Link href="/" className="flex items-center gap-2 text-[#4B2615]">
+          <Link
+            href="/"
+            className="flex items-center mb-3 gap-2 text-[#4B2615] rtl:flex-row-reverse"
+          >
             <ChevronLeft />
-            Back
+            {t("common.back")}
           </Link>
           <div className="flex justify-end">
             <SearchForm
