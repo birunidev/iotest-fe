@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import DesktopHeader from "./DesktopHeader";
 import MobileHeader from "./MobileHeader";
+import { useServices } from "./use-services";
 
 export default function Header() {
   const router = useRouter();
@@ -12,18 +13,35 @@ export default function Header() {
   );
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const services = useServices();
+
   useEffect(() => {
     if (router.locale) {
-      setSelectedLanguage(router.locale);
+      setTimeout(() => {
+        setSelectedLanguage(router.locale || "en");
+      }, 0);
     }
   }, [router.locale]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+    const checkIsMobile = () => window.innerWidth < 768;
+    const updateScrolled = () => {
+      if (checkIsMobile()) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(window.scrollY > 100);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    updateScrolled();
+
+    window.addEventListener("scroll", updateScrolled);
+    window.addEventListener("resize", updateScrolled);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrolled);
+      window.removeEventListener("resize", updateScrolled);
+    };
   }, []);
 
   const handleLanguageChange = (code: string) => {
@@ -40,10 +58,12 @@ export default function Header() {
       <DesktopHeader
         selectedLanguage={selectedLanguage}
         onLanguageChange={handleLanguageChange}
+        services={services}
       />
       <MobileHeader
         selectedLanguage={selectedLanguage}
         onLanguageChange={handleLanguageChange}
+        services={services}
       />
     </div>
   );

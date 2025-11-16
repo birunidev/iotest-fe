@@ -1,8 +1,9 @@
-export type FilterType = "all" | "team" | "services";
+export type FilterType = "team" | "service";
 
 export interface SearchResult {
   id: number;
   title: string;
   description: string;
-  type: "team" | "services";
+  type: "team" | "service";
+  slug?: string;
 }

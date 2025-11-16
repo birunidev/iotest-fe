@@ -9,21 +9,35 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { getTeamMembers } from "./constants";
+import { TeamMembersResponse } from "@/api/types";
+import { TeamMember } from "./types";
+import { getImageUrl } from "@/utils/image";
 import TeamHeader from "./TeamHeader";
 import TeamMemberCard from "./TeamMemberCard";
 import TeamNavigation from "./TeamNavigation";
 
-export const TeamSection = () => {
+interface TeamSectionProps {
+  teamMembers: TeamMembersResponse;
+}
+
+export const TeamSection = ({ teamMembers }: TeamSectionProps) => {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [controlledSwiper, setControlledSwiper] = useState<SwiperType | null>(
     null
   );
-  const members = getTeamMembers((key: string) => t(key));
-  
-  // Reset swiper when locale changes
+
+  const members: TeamMember[] = teamMembers.data.map((member) => ({
+    id: member.id,
+    name: member.name,
+    position: member.position,
+    image: getImageUrl(member.profile_picture.url),
+    whatsapp: member.whatsapp,
+    phone: member.phone,
+    email: member.email,
+  }));
+
   useEffect(() => {
     setControlledSwiper(null);
   }, [router.locale, locale]);
@@ -35,13 +49,11 @@ export const TeamSection = () => {
   return (
     <section className="py-12 md:py-16 lg:py-20 px-4 md:px-8 lg:px-12 bg-gray-100">
       <div className="container mx-auto max-w-7xl">
-        {/* Header */}
         <TeamHeader
           title={t("team.title")}
           description={t("team.description")}
         />
 
-        {/* Team Members Carousel */}
         <div className="relative px-8 lg:px-12">
           <Swiper
             key={`team-swiper-${locale || router.locale}`}
@@ -68,7 +80,6 @@ export const TeamSection = () => {
             ))}
           </Swiper>
 
-          {/* Navigation Buttons */}
           {controlledSwiper && (
             <TeamNavigation
               onPrev={() => controlledSwiper.slidePrev()}

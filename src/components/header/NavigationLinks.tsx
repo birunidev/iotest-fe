@@ -1,22 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { ServiceItem } from "@/api/types";
+import { useState, useRef } from "react";
+import { useOnClickOutside } from "usehooks-ts";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { navigationItems } from "./constants";
 import ServicesMegaMenu from "./ServicesMegaMenu";
+import Link from "next/link";
 
 interface NavigationLinksProps {
   variant?: "desktop" | "mobile";
+  services: ServiceItem[];
   onLinkClick?: () => void;
 }
 
 export default function NavigationLinks({
   variant = "desktop",
+  services,
   onLinkClick,
 }: NavigationLinksProps) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
   const t = useTranslations();
+
+  useOnClickOutside(servicesDropdownRef as React.RefObject<HTMLElement>, () => {
+    if (isServicesOpen && variant === "desktop") {
+      setIsServicesOpen(false);
+    }
+  });
 
   if (variant === "mobile") {
     return (
@@ -43,6 +55,7 @@ export default function NavigationLinks({
                     setIsServicesOpen(false);
                     onLinkClick?.();
                   }}
+                  services={services}
                   variant="mobile"
                 />
               </div>
@@ -50,14 +63,14 @@ export default function NavigationLinks({
           }
 
           return (
-            <a
+            <Link
               key={index}
               href={item.href}
               className="hover:opacity-80 transition-opacity"
               onClick={onLinkClick}
             >
               {t(item.labelKey)}
-            </a>
+            </Link>
           );
         })}
       </div>
@@ -69,7 +82,7 @@ export default function NavigationLinks({
       {navigationItems.map((item, index) => {
         if (item.hasDropdown) {
           return (
-            <div key={index} className="relative">
+            <div key={index} ref={servicesDropdownRef}>
               <button
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 className="hover:opacity-80 transition-opacity cursor-pointer flex items-center gap-1"
@@ -85,6 +98,7 @@ export default function NavigationLinks({
               <ServicesMegaMenu
                 isOpen={isServicesOpen}
                 onClose={() => setIsServicesOpen(false)}
+                services={services}
                 variant="desktop"
               />
             </div>
@@ -92,13 +106,13 @@ export default function NavigationLinks({
         }
 
         return (
-          <a
+          <Link
             key={index}
             href={item.href}
             className="hover:opacity-80 transition-opacity"
           >
             {t(item.labelKey)}
-          </a>
+          </Link>
         );
       })}
     </div>

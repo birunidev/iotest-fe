@@ -4,4 +4,7 @@ export interface BannerSlide {
   description: string;
   image: string;
   backgroundImage?: string;
+  readMoreLink: string;
+  readMoreLinkType: "internal" | "external";
+  readMoreLinkTitle: string;
 }

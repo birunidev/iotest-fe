@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -13,8 +13,13 @@ import "swiper/css/pagination";
 import { getSlides } from "./constants";
 import BannerSlide from "./BannerSlide";
 import BannerNavigation from "./BannerNavigation";
+import { HomeBannersResponse } from "@/api/types";
 
-export default function HomeBanner() {
+export default function HomeBanner({
+  homeBanners,
+}: {
+  homeBanners: HomeBannersResponse;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -22,13 +27,7 @@ export default function HomeBanner() {
     null
   );
   const [activeIndex, setActiveIndex] = useState(0);
-  const bannerSlides = getSlides((key: string) => t(key));
-  
-  // Reset swiper when locale changes
-  useEffect(() => {
-    setControlledSwiper(null);
-    setActiveIndex(0);
-  }, [router.locale, locale]);
+  const bannerSlides = homeBanners.data;
 
   const handleSwiper = (swiper: SwiperType) => {
     setControlledSwiper(swiper);
@@ -61,7 +60,20 @@ export default function HomeBanner() {
       >
         {bannerSlides.map((slide) => (
           <SwiperSlide key={slide.id}>
-            <BannerSlide slide={slide} />
+            <BannerSlide
+              slide={{
+                id: slide.id,
+                title: slide.home_banner_title,
+                description: slide.home_banner_subtitle,
+                image: slide.home_banner_image.url,
+                backgroundImage: slide.home_banner_background.url,
+                readMoreLink: slide.read_more_button.read_more_button_link,
+                readMoreLinkType:
+                  slide.read_more_button.read_more_button_link_type,
+                readMoreLinkTitle:
+                  slide.read_more_button.read_more_button_title,
+              }}
+            />
           </SwiperSlide>
         ))}
       </Swiper>

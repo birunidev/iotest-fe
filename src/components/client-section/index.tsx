@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/router";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,24 +9,51 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { getTestimonials } from "./constants";
+import { ClientsResponse } from "@/api/types";
+import { StrapiRichTextNode } from "@/api/types/client";
+import { Testimonial } from "./types";
+import { getImageUrl } from "@/utils/image";
 import ClientHeader from "./ClientHeader";
 import ClientTestimonialCard from "./ClientTestimonialCard";
 import ClientNavigation from "./ClientNavigation";
 
-export const ClientSection = () => {
+interface ClientSectionProps {
+  clients: ClientsResponse;
+}
+
+/**
+ * Extract plain text from Strapi rich text structure
+ */
+const extractTextFromRichText = (richText: StrapiRichTextNode[]): string => {
+  return richText
+    .map((node) => {
+      if (node.children && Array.isArray(node.children)) {
+        return node.children
+          .filter((child) => child.type === "text" && child.text)
+          .map((child) => child.text)
+          .join(" ");
+      }
+      return "";
+    })
+    .filter((text) => text.length > 0)
+    .join(" ");
+};
+
+export const ClientSection = ({ clients }: ClientSectionProps) => {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const [controlledSwiper, setControlledSwiper] = useState<SwiperType | null>(
     null
   );
-  const clientTestimonials = getTestimonials((key: string) => t(key));
-  
-  // Reset swiper when locale changes
-  useEffect(() => {
-    setControlledSwiper(null);
-  }, [router.locale, locale]);
+
+  const clientTestimonials: Testimonial[] = clients.data.map((client) => ({
+    id: client.id,
+    name: client.name,
+    title: client.bio,
+    quote: extractTextFromRichText(client.description),
+    image: getImageUrl(client.picture.url),
+  }));
 
   const handleSwiper = (swiper: SwiperType) => {
     setControlledSwiper(swiper);
@@ -39,13 +66,11 @@ export const ClientSection = () => {
         style={{ backgroundColor: "#4B2615" }}
       >
         <div className="container mx-auto max-w-7xl">
-          {/* Header */}
           <ClientHeader
             title={t("clients.title")}
             description={t("clients.description")}
           />
 
-          {/* Testimonials Carousel */}
           <div className="relative">
             <Swiper
               key={`client-swiper-${locale || router.locale}`}
@@ -62,13 +87,10 @@ export const ClientSection = () => {
               ))}
             </Swiper>
 
-            {/* Navigation Buttons */}
-            {controlledSwiper && (
-              <ClientNavigation
-                onPrev={() => controlledSwiper.slidePrev()}
-                onNext={() => controlledSwiper.slideNext()}
-              />
-            )}
+            <ClientNavigation
+              onPrev={() => controlledSwiper?.slidePrev()}
+              onNext={() => controlledSwiper?.slideNext()}
+            />
           </div>
         </div>
       </section>

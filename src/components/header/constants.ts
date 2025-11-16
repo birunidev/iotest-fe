@@ -16,10 +16,10 @@ export const services = [
 ];
 
 export const navigationItems = [
-  { labelKey: "navigation.home", href: "#" },
-  { labelKey: "navigation.aboutUs", href: "#" },
+  { labelKey: "navigation.home", href: "/" },
+  { labelKey: "navigation.aboutUs", href: "/" },
   { labelKey: "navigation.services", href: "#", hasDropdown: true },
-  { labelKey: "navigation.blog", href: "#" },
-  { labelKey: "navigation.ourTeam", href: "#" },
-  { labelKey: "navigation.contactUs", href: "#" },
+  { labelKey: "navigation.blog", href: "/" },
+  { labelKey: "navigation.ourTeam", href: "/" },
+  { labelKey: "navigation.contactUs", href: "/" },
 ];

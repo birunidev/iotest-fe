@@ -9,7 +9,6 @@ interface TeamMemberCardProps {
 export default function TeamMemberCard({ member }: TeamMemberCardProps) {
   return (
     <div className="flex flex-col items-center w-full max-w-[300px] mx-auto">
-      {/* Image Container */}
       <div className="relative w-full aspect-square mb-4 rounded-lg overflow-hidden bg-[#4B2615]">
         <Image
           src={member.image}
@@ -20,17 +19,14 @@ export default function TeamMemberCard({ member }: TeamMemberCardProps) {
         />
       </div>
 
-      {/* Name */}
       <h3 className="text-lg md:text-xl font-medium text-[#4B2615] mb-2 text-center">
         {member.name}
       </h3>
 
-      {/* Position */}
       <p className="text-sm md:text-base text-gray-600 text-center">
         {member.position}
       </p>
 
-      {/* Contact Icons */}
       <ContactIcons
         whatsapp={member.whatsapp}
         phone={member.phone}

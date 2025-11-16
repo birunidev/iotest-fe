@@ -1,5 +1,6 @@
 "use client";
 
+import { ServiceItem } from "@/api/types";
 import { slides } from "@/components/home-banner/constants";
 import Layout from "@/components/layout";
 import StaticBanner from "@/components/search-section/StaticBanner";
@@ -7,78 +8,33 @@ import ServicesContent from "@/components/services-content";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/router";
 
-export default function ServicePageClient() {
+interface ServicePageClientProps {
+  service: ServiceItem | null;
+}
+
+export default function ServicePageClient({ service }: ServicePageClientProps) {
   const t = useTranslations();
+  const router = useRouter();
 
-  // Sample content data matching the structure provided
-  const sampleContent = [
-    {
-      __component: "content.basic-content",
-      id: 5,
-      content: [
-        {
-          type: "paragraph",
-          children: [
-            {
-              text: t("services.intro"),
-              type: "text",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      __component: "content.content-section",
-      id: 3,
-      section_title: t("services.generalConsultations"),
-      content: [
-        {
-          type: "paragraph",
-          children: [
-            {
-              text: t("services.generalDescription"),
-              type: "text",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      __component: "content.content-section",
-      id: 4,
-      section_title: t("services.corporateConsultations"),
-      content: [
-        {
-          type: "paragraph",
-          children: [
-            {
-              text: t("services.corporateDescription"),
-              type: "text",
-            },
-          ],
-        },
-        {
-          type: "subheading",
-          children: [
-            {
-              text: t("services.advisoryServices"),
-              type: "text",
-            },
-          ],
-        },
-        {
-          type: "list",
-          items: [
-            t("services.establishingCompanies"),
-            t("services.contractsAgreements"),
-            t("services.commercialDisputes"),
-            t("services.compliance"),
-          ],
-        },
-      ],
-    },
-  ];
+  if (!service) {
+    return (
+      <Layout>
+        <div className="container mx-auto px-4 py-12 text-center">
+          <h1 className="text-2xl font-medium mb-4">{t("common.notFound")}</h1>
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-[#4B2615] justify-center rtl:flex-row-reverse"
+          >
+            <ChevronLeft />
+            {t("common.back")}
+          </Link>
+        </div>
+      </Layout>
+    );
+  }
+
   const backgroundImage =
     slides[0]?.backgroundImage || "/home-banner/home-banner-bg.jpg";
 
@@ -99,6 +55,7 @@ export default function ServicePageClient() {
         <div className="container mx-auto max-w-4xl flex flex-col gap-6">
           <Link
             href="/"
+            locale={router.locale}
             className="flex items-center gap-2 text-[#4B2615] rtl:flex-row-reverse"
           >
             <ChevronLeft />
@@ -106,10 +63,10 @@ export default function ServicePageClient() {
           </Link>
           <div className="flex flex-col gap-6">
             <h1 className="text-2xl xl:text-3xl font-medium">
-              {t("services.legalConsultation")}
+              {service.title}
             </h1>
             <div>
-              <ServicesContent content={sampleContent} />
+              <ServicesContent content={service.content} />
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useOnClickOutside } from "usehooks-ts";
 import { Globe, ChevronDown } from "lucide-react";
 import { useRouter } from "next/router";
 
@@ -31,29 +32,15 @@ export default function LanguageSwitcher({
   const handleLanguageChange = (code: string) => {
     onLanguageChange(code);
     setIsOpen(false);
-
-    // Change locale using Next.js router
     router.push(router.asPath, router.asPath, { locale: code });
   };
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    if (!isOpen) return;
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
+  useOnClickOutside(containerRef as React.RefObject<HTMLElement>, () => {
+    if (isOpen) {
+      setIsOpen(false);
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
+  });
 
-  // Handle keydown "Escape" to close
   useEffect(() => {
     if (!isOpen) return;
     function handleKeyDown(event: KeyboardEvent) {

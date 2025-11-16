@@ -1,6 +1,5 @@
 import { BannerSlide } from "./types";
 
-// Helper function to create slides with translations
 export function getSlides(t: (key: string) => string): BannerSlide[] {
   return [
     {

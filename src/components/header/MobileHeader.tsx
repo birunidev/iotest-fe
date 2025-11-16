@@ -1,5 +1,6 @@
 "use client";
 
+import { ServiceItem } from "@/api/types";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -10,11 +11,13 @@ import MobileMenu from "./MobileMenu";
 interface MobileHeaderProps {
   selectedLanguage: string;
   onLanguageChange: (code: string) => void;
+  services: ServiceItem[];
 }
 
 export default function MobileHeader({
   selectedLanguage,
   onLanguageChange,
+  services,
 }: MobileHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -41,7 +44,11 @@ export default function MobileHeader({
           </div>
         </div>
 
-        <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+        <MobileMenu
+          isOpen={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          services={services}
+        />
       </nav>
     </header>
   );

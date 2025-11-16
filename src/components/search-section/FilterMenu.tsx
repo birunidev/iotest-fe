@@ -14,9 +14,8 @@ export default function FilterMenu({
 }: FilterMenuProps) {
   const t = useTranslations();
   const filters: { value: FilterType; labelKey: string }[] = [
-    { value: "all", labelKey: "common.all" },
+    { value: "service", labelKey: "search.services" },
     { value: "team", labelKey: "search.team" },
-    { value: "services", labelKey: "search.services" },
   ];
 
   return (

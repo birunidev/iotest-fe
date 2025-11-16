@@ -1,6 +1,7 @@
 import { BannerSlide as BannerSlideType } from "./types";
 import BannerContent from "./BannerContent";
 import ImageSection from "./ImageSection";
+import { getImageUrl } from "@/utils/image";
 
 interface BannerSlideProps {
   slide: BannerSlideType;
@@ -9,13 +10,12 @@ interface BannerSlideProps {
 export default function BannerSlide({ slide }: BannerSlideProps) {
   return (
     <div className="relative w-full h-full">
-      {/* Background Image - Full */}
       {slide.backgroundImage && (
         <>
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
             style={{
-              backgroundImage: `url(${slide.backgroundImage})`,
+              backgroundImage: `url(${getImageUrl(slide.backgroundImage)})`,
               backgroundSize: "cover",
               filter: "grayscale(100%)",
             }}
@@ -28,13 +28,17 @@ export default function BannerSlide({ slide }: BannerSlideProps) {
           />
         </>
       )}
-      <div className="container mx-auto md:px-12 px-4 flex flex-col md:flex-row items-center h-full py-24 gap-6">
-        {/* Left Column - Content */}
+      <div className="container relative z-20 mx-auto md:px-12 px-4 flex flex-col md:flex-row items-center h-full py-24 gap-6">
         <div className="relative z-10 w-full md:w-2/3 flex items-center">
-          <BannerContent title={slide.title} description={slide.description} />
+          <BannerContent
+            readMoreLink={slide.readMoreLink}
+            readMoreLinkType={slide.readMoreLinkType}
+            readMoreLinkTitle={slide.readMoreLinkTitle}
+            title={slide.title}
+            description={slide.description}
+          />
         </div>
 
-        {/* Right Column - Image */}
         <div className="relative z-10 w-full md:w-1/3">
           <ImageSection imageUrl={slide.image} />
         </div>

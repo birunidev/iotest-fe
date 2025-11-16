@@ -26,7 +26,6 @@ export default function App({ Component, pageProps }: AppProps) {
     }
   }, [router.locale, locale]);
 
-  // Update HTML dir attribute when locale changes
   useEffect(() => {
     const currentLocale = router.locale || locale || pageProps.locale || "en";
     const dir = currentLocale === "ar" ? "rtl" : "ltr";
